@@ -1,0 +1,124 @@
+{
+  "name": "proyecto-git-tests",
+  "version": "1.0.0",
+  "description": "Configuración completa de pruebas para el proyecto Git MasterMind",
+  "author": "Franco Sosa",
+  "license": "MIT",
+  
+  "scripts": {
+    "test": "jest --coverage",
+    "test:unit": "jest --testPathPattern=tests/unit",
+    "test:integration": "jest --testPathPattern=tests/integration",
+    "test:e2e": "cypress run",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage --coverageReporters=html",
+    "test:ci": "jest --ci --coverage --maxWorkers=2"
+  },
+
+  "jest": {
+    "testEnvironment": "node",
+    "coverageDirectory": "coverage",
+    "collectCoverageFrom": [
+      "**/*.js",
+      "!**/node_modules/**",
+      "!**/coverage/**",
+      "!**/tests/**",
+      "!jest.config.js"
+    ],
+    "testMatch": [
+      "**/__tests__/**/*.js",
+      "**/*.test.js",
+      "**/*.spec.js"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "branches": 80,
+        "functions": 80,
+        "lines": 80,
+        "statements": 80
+      }
+    },
+    "testTimeout": 10000,
+    "verbose": true,
+    "bail": false,
+    "maxWorkers": "50%",
+    "clearMocks": true,
+    "resetMocks": true,
+    "restoreMocks": true
+  },
+
+  "reporters": [
+    "default",
+    [
+      "jest-html-reporter",
+      {
+        "pageTitle": "Test Report - Proyecto Git",
+        "outputPath": "./coverage/test-report.html",
+        "includeFailureMsg": true,
+        "includeConsoleLog": true,
+        "theme": "darkTheme",
+        "logo": "./assets/logo.png"
+      }
+    ],
+    [
+      "jest-junit",
+      {
+        "outputDirectory": "./coverage",
+        "outputName": "junit.xml",
+        "classNameTemplate": "{classname}",
+        "titleTemplate": "{title}",
+        "ancestorSeparator": " › "
+      }
+    ]
+  ],
+
+  "setupFilesAfterEnv": [
+    "<rootDir>/tests/setup.js"
+  ],
+
+  "moduleNameMapper": {
+    "^@/(.*)$": "<rootDir>/src/$1",
+    "^@tests/(.*)$": "<rootDir>/tests/$1"
+  },
+
+  "transformIgnorePatterns": [
+    "node_modules/(?!(module-to-transform)/)"
+  ],
+
+  "testPathIgnorePatterns": [
+    "/node_modules/",
+    "/dist/",
+    "/build/"
+  ],
+
+  "coveragePathIgnorePatterns": [
+    "/node_modules/",
+    "/tests/",
+    "/coverage/"
+  ],
+
+  "globals": {
+    "NODE_ENV": "test"
+  },
+
+  "watchPlugins": [
+    "jest-watch-typeahead/filename",
+    "jest-watch-typeahead/testname"
+  ],
+
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-html-reporter": "^3.10.2",
+    "jest-junit": "^16.0.0",
+    "@types/jest": "^29.5.11",
+    "supertest": "^6.3.3",
+    "cypress": "^13.6.2",
+    "@faker-js/faker": "^8.3.1",
+    "jest-watch-typeahead": "^2.2.2"
+  },
+
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
